@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a2f3d">
+<title>Mi entrenamiento · Canotaje</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Canotaje">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-kayak" viewBox="0 0 24 24"><path d="M2 17c3-2.6 7-3.6 10-3.6s7 1 10 3.6c-3 2.2-7 3-10 3s-7-.8-10-3z"/><path d="M5 7l14 8M3.4 5.4l2.6 3.2M18 13.4l2.6 3.2"/></symbol>
+  <symbol id="i-gym" viewBox="0 0 24 24"><path d="M6.5 7.5v9M17.5 7.5v9M3.5 10v4M20.5 10v4M6.5 12h11"/></symbol>
+  <symbol id="i-run" viewBox="0 0 24 24"><circle cx="14.5" cy="4.5" r="1.8"/><path d="M12 9l-3.5 3 2 2.5-2 5.5M12 9l3.5 2.5 3-1M10.5 14.5l3.2 1.2 1.3 4"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12c2.5 0 2.5-2.5 5-2.5S9.5 12 12 12s2.5-2.5 5-2.5 2.5 2.5 5 2.5M2 17c2.5 0 2.5-2.5 5-2.5S9.5 17 12 17s2.5-2.5 5-2.5 2.5 2.5 5 2.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 00-2 2v12a2 2 0 002 2h4M15 8l4 4-4 4M19 12H9"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15zM10 21h4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+
+<!-- INICIO DE SESIÓN -->
+<main id="view-login" class="login" hidden>
+  <section class="hero" aria-hidden="false">
+    <div class="hero-in">
+      <svg class="hero-kayak ico" aria-hidden="true"><use href="#i-kayak"/></svg>
+      <h1>Tu semana, remada a remada.</h1>
+      <p>Entrá para ver el calendario que te armó tu entrenador y marcar cómo vas con cada tarea.</p>
+    </div>
+    <div class="waves" aria-hidden="true"><i></i><i></i></div>
+  </section>
+  <section class="login-panel">
+    <form id="login-form" novalidate autocomplete="on">
+      <h2>Iniciar sesión</h2>
+      <label for="l-mail">Correo electrónico</label>
+      <input id="l-mail" name="email" type="email" autocomplete="username email" autocapitalize="none" spellcheck="false" required>
+      <label for="l-pass">Contraseña</label>
+      <input id="l-pass" name="password" type="password" autocomplete="current-password" required>
+      <p id="login-error" class="msg err" role="alert" aria-live="assertive"></p>
+      <button class="btn primary" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-kayak"/></svg><span>Entrar</span></button>
+      <p class="switch">¿No tenés cuenta? <button class="link-btn" type="button" id="show-reg">Crear una</button></p>
+    </form>
+    <form id="reg-form" novalidate autocomplete="on" hidden>
+      <h2>Crear cuenta de alumno</h2>
+      <label for="r-invite">Código de invitación</label>
+      <input id="r-invite" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="64" required>
+      <p class="hint">Te lo da tu entrenador.</p>
+      <label for="r-user">Usuario</label>
+      <input id="r-user" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label for="r-name">Nombre</label>
+      <input id="r-name" type="text" autocomplete="name">
+      <label for="r-mail">Correo electrónico</label>
+      <input id="r-mail" type="email" autocomplete="email" required>
+      <label for="r-pass">Contraseña</label>
+      <input id="r-pass" type="password" autocomplete="new-password" required>
+      <p class="hint">Mínimo 8 caracteres, con letras y números.</p>
+      <label for="r-pass2">Repetir contraseña</label>
+      <input id="r-pass2" type="password" autocomplete="new-password" required>
+      <p id="reg-error" class="msg err" role="alert" aria-live="assertive"></p>
+      <button class="btn primary" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span>Crear cuenta y entrar</span></button>
+      <p class="switch">¿Ya tenés cuenta? <button class="link-btn" type="button" id="show-login">Iniciar sesión</button></p>
+    </form>
+  </section>
+</main>
+
+<!-- PANEL DEL ALUMNO -->
+<div id="view-app" hidden>
+  <header class="top">
+    <div class="top-in">
+      <div class="brand"><svg class="ico" aria-hidden="true"><use href="#i-kayak"/></svg><span>Mi entrenamiento</span></div>
+      <div class="top-actions">
+        <span id="who" class="who"></span>
+        <span class="live" role="status"></span>
+        <button class="btn ghost" id="btn-rev" type="button" aria-label="Dejar una reseña de la aplicación"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><span>Opinar</span></button>
+        <button class="btn ghost" id="btn-pw" type="button" aria-label="Cambiar contraseña"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span>Cambiar contraseña</span></button>
+        <button class="btn ghost" id="btn-out" type="button" aria-label="Salir"><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg><span>Salir</span></button>
+      </div>
+    </div>
+    <div class="waves top-waves" aria-hidden="true"><i></i><i></i></div>
+  </header>
+
+  <main class="dash">
+    <section id="install" class="install" hidden aria-labelledby="inst-t">
+      <img src="icons/icon-192.png" alt="" width="56" height="56">
+      <div class="inst-tx"><h2 id="inst-t">Llevá tu entrenamiento en el bolsillo</h2><p>Descargá la app en tu celular y entrá con un toque, sin abrir el navegador.</p></div>
+      <div class="inst-bt"><button class="btn primary" id="btn-install" type="button"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg><span>Descargar la app</span></button>
+        <button class="link-btn" id="btn-install-no" type="button">Ahora no</button></div>
+    </section>
+    <div class="tabs" role="tablist" aria-label="Secciones">
+      <button type="button" role="tab" id="tb-st-main" aria-selected="true" aria-controls="st-main">Mi semana</button>
+      <button type="button" role="tab" id="tb-st-rit" aria-selected="false" aria-controls="st-rit">Ritmos</button>
+      <button type="button" role="tab" id="tb-st-act" aria-selected="false" aria-controls="st-act">Actividades</button>
+      <button type="button" role="tab" id="tb-st-food" aria-selected="false" aria-controls="st-food">Comidas</button>
+    </div>
+    <div id="st-main" role="tabpanel" aria-labelledby="tb-st-main">
+    <section id="reminder" class="reminder" aria-live="polite" hidden></section>
+
+    <div class="cols">
+      <div class="col-cal">
+        <section class="card" aria-labelledby="cal-title">
+          <div class="cal-head">
+            <h2 id="cal-title"></h2>
+            <div class="cal-nav">
+              <button class="icon-btn" id="cal-prev" type="button" aria-label="Mes anterior"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+              <button class="btn small" id="cal-today" type="button">Hoy</button>
+              <button class="icon-btn" id="cal-next" type="button" aria-label="Mes siguiente"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+            </div>
+          </div>
+          <div class="cal-week" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+          <div id="cal-grid" class="cal-grid" role="group" aria-labelledby="cal-title"></div>
+          <ul class="legend" aria-label="Tipos de entrenamiento">
+            <li><i class="dot t-agua"></i>Agua</li><li><i class="dot t-gimnasio"></i>Gimnasio</li><li><i class="dot t-carrera"></i>Carrera</li>
+          </ul>
+        </section>
+
+        <section class="card" aria-labelledby="day-title" aria-live="polite">
+          <h2 id="day-title"></h2>
+          <ul id="day-list" class="day-list"></ul>
+        </section>
+      </div>
+
+      <section class="card col-tasks" aria-labelledby="tasks-title">
+        <h2 id="tasks-title">Mis tareas</h2>
+        <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+        <p id="progress-text" class="mut"></p>
+        <div id="filters" class="filters" role="group" aria-label="Filtrar tareas"></div>
+        <ul id="task-list" class="task-list"></ul>
+        <form id="task-form" class="task-form" autocomplete="off">
+          <label for="t-title" class="sr">Nueva tarea</label>
+          <input id="t-title" type="text" maxlength="80" placeholder="Agregar una tarea propia" required>
+          <label for="t-due" class="sr">Fecha límite (opcional)</label>
+          <input id="t-due" type="date">
+          <button class="btn primary" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span>Agregar</span></button>
+        </form>
+      </section>
+    </div>
+    </div>
+    <div id="st-food" role="tabpanel" aria-labelledby="tb-st-food" hidden>
+      <section class="card" aria-labelledby="st-food-t">
+        <div class="cal-head">
+          <h2 id="st-food-t">Mi plan de alimentación</h2>
+          <div class="cal-nav" id="sf-nav">
+            <button class="icon-btn" id="sf-prev" type="button" aria-label="Semana anterior"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+            <span id="sf-range" class="w-range"></span>
+            <button class="icon-btn" id="sf-next" type="button" aria-label="Semana siguiente"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+          </div>
+        </div>
+        <p id="sf-sum" class="mut"></p>
+        <div id="st-food-body" class="meal-grid"></div>
+      </section>
+    </div>
+    <div id="st-act" role="tabpanel" aria-labelledby="tb-st-act" hidden>
+      <section class="card" aria-labelledby="st-act-t">
+        <h2 id="st-act-t">Mis actividades de Garmin</h2>
+        <p class="mut">Subí el archivo de tu entrenamiento para que tu entrenador lo vea: duración, distancia, velocidad, pulso y paladas.</p>
+        <details class="how">
+          <summary>¿Cómo saco el archivo de Garmin Connect?</summary>
+          <ol>
+            <li>En la web de Garmin Connect abrí la actividad y tocá el engranaje ⚙ (arriba a la derecha).</li>
+            <li>Elegí <b>Exportar a TCX</b> o <b>Exportar a GPX</b>. También sirve <b>Exportar archivo original</b>, pero viene en un .zip: descomprimilo y subí el archivo .fit.</li>
+            <li>Subilo acá. Se acepta .fit, .tcx y .gpx.</li>
+          </ol>
+        </details>
+        <label for="act-file" class="sr">Archivo de la actividad</label>
+        <input id="act-file" type="file" accept=".fit,.tcx,.gpx" multiple>
+        <p id="act-msg" class="msg" role="status" aria-live="polite"></p>
+        <div id="st-act-list" class="act-list"></div>
+      </section>
+    </div>
+    <div id="st-rit" role="tabpanel" aria-labelledby="tb-st-rit" hidden>
+      <section class="card" aria-labelledby="st-rit-t">
+        <h2 id="st-rit-t">Mis ritmos de trabajo</h2>
+        <p class="mut">Pulso, paladas por minuto y velocidad que tenés que llevar en cada ritmo.</p>
+        <div id="st-rit-grid" class="rz-grid"></div>
+      </section>
+    </div>
+  </main>
+
+</div>
+
+<!-- PANEL DEL ENTRENADOR (mismo inicio de sesión, rol "entrenador"; mismo diseño que el del alumno) -->
+<div id="view-coach" hidden>
+  <header class="top">
+    <div class="top-in">
+      <div class="brand"><svg class="ico" aria-hidden="true"><use href="#i-kayak"/></svg><span>Panel del entrenador</span></div>
+      <div class="top-actions">
+        <span id="who-c" class="who"></span>
+        <span class="live" role="status"></span>
+        <button class="btn ghost" id="btn-pw-c" type="button" aria-label="Cambiar contraseña"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span>Cambiar contraseña</span></button>
+        <button class="btn ghost" id="btn-out-c" type="button" aria-label="Salir"><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg><span>Salir</span></button>
+      </div>
+    </div>
+    <div class="waves top-waves" aria-hidden="true"><i></i><i></i></div>
+  </header>
+
+  <main class="dash">
+    <section class="card pick" aria-labelledby="c-h1">
+      <h2 id="c-h1">Alumno</h2>
+      <div class="pick-row">
+        <label for="c-student" class="sr">Alumno seleccionado</label>
+        <select id="c-student"></select>
+        <button class="btn small" id="c-del" type="button">Dar de baja al alumno</button>
+      </div>
+      <div class="plan-row"><label for="c-plan">Plan del alumno</label>
+        <select id="c-plan"><option value="estandar">Plan Estándar (entrenamiento y actividades)</option><option value="premium">Plan Premium (suma plan de alimentación)</option></select></div>
+      <p id="reg-hint" class="hint" hidden>Los alumnos se crean solos con “Crear una” en la pantalla de inicio y aparecen acá al instante. Para que un alumno deje de entrar, usá “Dar de baja”.</p>
+      <details class="new">
+        <summary>Agregar un alumno</summary>
+        <form id="c-new" class="stack" autocomplete="off">
+          <label for="n-user">Usuario</label><input id="n-user" type="text" autocapitalize="none" required>
+          <label for="n-name">Nombre</label><input id="n-name" type="text">
+          <label for="n-mail">Correo electrónico</label><input id="n-mail" type="email" required>
+          <label for="n-pass">Contraseña temporal</label><input id="n-pass" type="text" required>
+          <label for="n-plan">Plan</label><select id="n-plan"><option value="estandar">Plan Estándar</option><option value="premium">Plan Premium</option></select>
+          <button class="btn primary" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span>Crear alumno</span></button>
+        </form>
+      </details>
+      <p id="c-msg" class="msg" role="status" aria-live="polite"></p>
+    </section>
+    <div class="tabs" role="tablist" aria-label="Secciones del panel">
+      <button type="button" role="tab" id="tb-train" aria-selected="true" aria-controls="tab-train">Entrenamientos</button>
+      <button type="button" role="tab" id="tb-plan" aria-selected="false" aria-controls="tab-plan">Volumen y fases</button>
+      <button type="button" role="tab" id="tb-rit" aria-selected="false" aria-controls="tab-rit">Ritmos</button>
+      <button type="button" role="tab" id="tb-act" aria-selected="false" aria-controls="tab-act">Actividades</button>
+      <button type="button" role="tab" id="tb-food" aria-selected="false" aria-controls="tab-food">Comidas</button>
+      <button type="button" role="tab" id="tb-rev" aria-selected="false" aria-controls="tab-rev">Reseñas</button>
+    </div>
+
+    <div id="tab-train" role="tabpanel" aria-labelledby="tb-train">
+
+    <section class="card" aria-labelledby="w-title">
+      <div class="cal-head">
+        <h2 id="w-title">Semana</h2>
+        <div class="cal-nav">
+          <button class="icon-btn" id="w-prev" type="button" aria-label="Semana anterior"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+          <span id="w-range" class="w-range"></span>
+          <button class="icon-btn" id="w-next" type="button" aria-label="Semana siguiente"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+        </div>
+      </div>
+      <div id="w-strip" class="wk" role="group" aria-labelledby="w-title"></div>
+      <p id="w-sum" class="mut"></p>
+      <p class="hint">Cuando cargues una semana nueva, las semanas ya realizadas se archivan: el alumno deja de verlas, pero vos seguís viéndolas y editándolas acá.</p>
+    </section>
+
+    <div class="cols">
+      <div class="col-cal">
+        <section class="card" aria-labelledby="c-cal-title">
+          <div class="cal-head">
+            <h2 id="c-cal-title"></h2>
+            <div class="cal-nav">
+              <button class="icon-btn" id="c-cal-prev" type="button" aria-label="Mes anterior"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+              <button class="btn small" id="c-cal-today" type="button">Hoy</button>
+              <button class="icon-btn" id="c-cal-next" type="button" aria-label="Mes siguiente"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+            </div>
+          </div>
+          <div class="cal-week" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+          <div id="c-cal-grid" class="cal-grid" role="group" aria-labelledby="c-cal-title"></div>
+          <ul class="legend" aria-label="Tipos de entrenamiento">
+            <li><i class="dot t-agua"></i>Agua</li><li><i class="dot t-gimnasio"></i>Gimnasio</li><li><i class="dot t-carrera"></i>Carrera</li>
+          </ul>
+        </section>
+
+        <section class="card" aria-labelledby="c-day-title" aria-live="polite">
+          <h2 id="c-day-title"></h2>
+          <ul id="c-day-list" class="day-list"></ul>
+          <button class="btn" id="open-lib" type="button"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span>Cargar desde la biblioteca</span></button>
+          <form id="c-sess" class="stack">
+            <h3>O escribir uno nuevo para este día</h3>
+            <label for="s-type">Tipo</label>
+            <select id="s-type"><option value="agua">Agua</option><option value="gimnasio">Gimnasio</option><option value="carrera">Carrera</option></select>
+            <label for="s-title">Título</label><input id="s-title" type="text" maxlength="60" placeholder="Ej: R2" required>
+            <label for="s-detail">Detalle</label><input id="s-detail" type="text" maxlength="200" placeholder="Ej: 2000 m x 6, pausa 2´">
+            <label for="s-min">Duración (minutos)</label><input id="s-min" type="number" min="0" max="600">
+            <label for="s-km">Kilómetros (opcional)</label><input id="s-km" type="number" min="0" max="200" step="0.1">
+            <button class="btn primary" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span>Agregar al día</span></button>
+          </form>
+        </section>
+      </div>
+
+      <section class="card col-tasks" aria-labelledby="c-tasks-title">
+        <h2 id="c-tasks-title">Tareas del alumno</h2>
+        <p id="c-progress-text" class="mut"></p>
+        <ul id="c-task-list" class="task-list"></ul>
+        <form id="c-task" class="task-form">
+          <label for="k-title" class="sr">Nueva tarea</label><input id="k-title" type="text" maxlength="80" placeholder="Tarea para el alumno" required>
+          <label for="k-due" class="sr">Fecha límite (opcional)</label><input id="k-due" type="date">
+          <button class="btn primary" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span>Agregar</span></button>
+        </form>
+      </section>
+    </div>
+    </div>
+
+    <div id="tab-plan" role="tabpanel" aria-labelledby="tb-plan" hidden>
+      <section class="card" aria-labelledby="p-title">
+        <div class="cal-head">
+          <h2 id="p-title">Volumen semanal</h2>
+          <div class="cal-nav">
+            <button class="icon-btn" id="p-prev" type="button" aria-label="Ocho semanas anteriores"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+            <button class="btn small" id="p-today" type="button">Hoy</button>
+            <button class="icon-btn" id="p-next" type="button" aria-label="Ocho semanas siguientes"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+          </div>
+        </div>
+        <div class="chips" role="group" aria-label="Medida del volumen">
+          <button type="button" class="chip" id="p-m-h" aria-pressed="true">Horas por semana</button>
+          <button type="button" class="chip" id="p-m-k" aria-pressed="false">Kilómetros por semana</button>
+        </div>
+        <div id="p-chart" class="chart"></div>
+        <ul id="p-legend" class="phase-legend" aria-label="Fases"></ul>
+      </section>
+      <section class="card" aria-labelledby="p-edit-title">
+        <h2 id="p-edit-title">Fase de la semana elegida</h2>
+        <p id="p-sel" class="mut">Tocá una semana del gráfico para elegirla.</p>
+        <div id="p-phases" class="chips" role="group" aria-label="Elegir fase"></div>
+        <label for="p-count">Aplicar a cuántas semanas seguidas (desde la elegida)</label>
+        <input id="p-count" type="number" min="1" max="52" value="1">
+        <p id="p-msg" class="msg" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+    <div id="tab-rit" role="tabpanel" aria-labelledby="tb-rit" hidden>
+      <section class="card" aria-labelledby="rit-t">
+        <h2 id="rit-t">Ritmos de trabajo</h2>
+        <p class="mut">Pulso, paladas por minuto y velocidad de cada ritmo, para kayak varón, kayak dama y canoa. Lo que guardes lo ven los alumnos en su pestaña Ritmos.</p>
+        <div id="rit-edit" class="rz-grid"></div>
+        <div class="row-btns"><button class="btn primary" id="rit-save" type="button">Guardar ritmos</button></div>
+        <p id="rit-msg" class="msg" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+    <div id="tab-act" role="tabpanel" aria-labelledby="tb-act" hidden>
+      <section class="card" aria-labelledby="act-t">
+        <h2 id="act-t">Actividades del alumno</h2>
+        <p class="mut">Entrenamientos que el alumno subió desde Garmin, junto a lo que tenía planificado ese día.</p>
+        <div id="act-list" class="act-list"></div>
+      </section>
+    </div>
+    <div id="tab-food" role="tabpanel" aria-labelledby="tb-food" hidden>
+      <section class="card" aria-labelledby="food-t">
+        <div class="cal-head">
+          <h2 id="food-t">Comidas de la semana</h2>
+          <div class="cal-nav">
+            <button class="icon-btn" id="cf-prev" type="button" aria-label="Semana anterior"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+            <span id="cf-range" class="w-range"></span>
+            <button class="icon-btn" id="cf-next" type="button" aria-label="Semana siguiente"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+          </div>
+        </div>
+        <div id="food-note"></div>
+        <div id="food-grid" class="meal-grid"></div>
+        <div id="food-actions" class="row-btns" hidden>
+          <button class="btn primary" id="food-save" type="button">Guardar la semana</button>
+          <button class="btn" id="food-copy" type="button">Copiar a la semana siguiente</button>
+        </div>
+        <p id="food-msg" class="msg" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+    <div id="tab-rev" role="tabpanel" aria-labelledby="tb-rev" hidden>
+      <section class="card" aria-labelledby="rev-t">
+        <h2 id="rev-t">Reseñas de la aplicación</h2>
+        <p id="rev-sum" class="mut"></p>
+        <div id="rev-list" class="rev-list"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+  <dialog id="lib-dialog" aria-labelledby="lib-title">
+    <div class="dlg-head"><h2 id="lib-title">Biblioteca de entrenamientos</h2>
+      <button class="icon-btn" type="button" id="lib-close" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="wk-sticky">
+      <p id="lib-target" class="mut"></p>
+      <div id="lib-week" class="wk wk-mini" role="group" aria-label="Semana del alumno"></div>
+      <p id="lib-wsum" class="mut"></p>
+    </div>
+    <label for="lib-q" class="sr">Buscar</label>
+    <input id="lib-q" type="search" placeholder="Buscar: 500m, fartlek, 45´´…" autocomplete="off">
+    <div class="row-btns"><button class="btn small" id="lib-new" type="button"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span>Nueva sesión en la biblioteca</span></button></div>
+    <form id="lib-form" class="stack" hidden>
+      <h3>Nueva sesión para la biblioteca</h3>
+      <label for="nl-t">Tipo</label><select id="nl-t"></select>
+      <label for="nl-p">% de carga (opcional)</label><input id="nl-p" type="number" min="0" max="100">
+      <label for="nl-desc">Descripción</label><textarea id="nl-desc" rows="3" maxlength="400" placeholder="Ej: 4 x 1000 m a ritmo de regata, pausa 3´"></textarea>
+      <label for="nl-h">Horas (opcional)</label><input id="nl-h" type="number" min="0" max="10" step="0.1">
+      <label for="nl-km">Kilómetros (opcional)</label><input id="nl-km" type="number" min="0" max="200" step="0.1">
+      <p class="hint">Gimnasio (FH, FX, FC, FV, FG) se carga como gimnasio, RG como carrera y el resto como agua.</p>
+      <div class="dlg-actions"><button type="button" class="btn" id="lib-form-cancel">Cancelar</button><button class="btn primary" type="submit">Guardar en la biblioteca</button></div>
+    </form>
+    <div id="lib-types" class="chips" role="group" aria-label="Filtrar por tipo"></div>
+    <div id="lib-pcts" class="chips" role="group" aria-label="Filtrar por porcentaje"></div>
+    <p id="lib-status" class="msg" role="status" aria-live="polite"></p>
+    <ul id="lib-list" class="lib-list"></ul>
+  </dialog>
+
+  <dialog id="rev-dialog" aria-labelledby="rev-title">
+    <form id="rev-form" method="dialog" novalidate>
+      <div class="dlg-head"><h2 id="rev-title">Tu opinión sobre la app</h2>
+        <button class="icon-btn" type="button" id="rev-close" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <p class="mut">Solo la lee tu entrenador. Ayuda a mejorar la aplicación.</p>
+      <fieldset class="stars"><legend>¿Cuántas estrellas le ponés?</legend>
+        <input type="radio" name="rating" id="rt5" value="5"><label for="rt5" title="5 estrellas"><span class="sr">5 estrellas</span>★</label>
+        <input type="radio" name="rating" id="rt4" value="4"><label for="rt4" title="4 estrellas"><span class="sr">4 estrellas</span>★</label>
+        <input type="radio" name="rating" id="rt3" value="3"><label for="rt3" title="3 estrellas"><span class="sr">3 estrellas</span>★</label>
+        <input type="radio" name="rating" id="rt2" value="2"><label for="rt2" title="2 estrellas"><span class="sr">2 estrellas</span>★</label>
+        <input type="radio" name="rating" id="rt1" value="1"><label for="rt1" title="1 estrella"><span class="sr">1 estrella</span>★</label>
+      </fieldset>
+      <label for="rev-text">Comentario (opcional)</label>
+      <textarea id="rev-text" rows="4" maxlength="500" placeholder="¿Qué te gusta? ¿Qué mejorarías?"></textarea>
+      <p id="rev-msg" class="msg" role="alert" aria-live="assertive"></p>
+      <div class="dlg-actions"><button class="btn" type="button" id="rev-cancel">Cancelar</button><button class="btn primary" type="submit">Enviar reseña</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="inst-dialog" aria-labelledby="inst-dt">
+    <div class="dlg-head"><h2 id="inst-dt">Instalar la app en tu celular</h2>
+      <button class="icon-btn" type="button" id="inst-close" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <p class="mut">Abrí esta página desde el navegador de tu celular y seguí estos pasos:</p>
+    <h3>iPhone (Safari)</h3>
+    <ol><li>Tocá el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba).</li><li>Elegí <b>Agregar a pantalla de inicio</b>.</li><li>Tocá <b>Agregar</b>.</li></ol>
+    <h3>Android (Chrome)</h3>
+    <ol><li>Tocá los tres puntos <b>⋮</b> arriba a la derecha.</li><li>Elegí <b>Instalar aplicación</b> o <b>Agregar a la pantalla principal</b>.</li><li>Confirmá con <b>Instalar</b>.</li></ol>
+    <div class="dlg-actions"><button class="btn primary" type="button" id="inst-ok">Entendido</button></div>
+  </dialog>
+
+  <dialog id="pw-dialog" aria-labelledby="pw-title">
+    <form id="pw-form" method="dialog" novalidate>
+      <div class="dlg-head"><h2 id="pw-title">Cambiar contraseña</h2>
+        <button class="icon-btn" type="button" id="pw-close" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <label for="pw-current">Contraseña actual</label>
+      <input id="pw-current" type="password" autocomplete="current-password" required>
+      <label for="pw-new">Contraseña nueva</label>
+      <input id="pw-new" type="password" autocomplete="new-password" minlength="8" required>
+      <p class="hint">Mínimo 8 caracteres, con letras y números.</p>
+      <label for="pw-confirm">Repetir contraseña nueva</label>
+      <input id="pw-confirm" type="password" autocomplete="new-password" required>
+      <p id="pw-msg" class="msg" role="alert" aria-live="assertive"></p>
+      <div class="dlg-actions"><button class="btn" type="button" id="pw-cancel">Cancelar</button><button class="btn primary" type="submit">Guardar contraseña</button></div>
+    </form>
+  </dialog>
+
+<script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.93.0/dist/umd/supabase.js"></script>
+<script src="js/api-supabase.js"></script>
+<script src="js/backend.js"></script>
+<script src="js/library.js"></script>
+<script src="js/garmin.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
