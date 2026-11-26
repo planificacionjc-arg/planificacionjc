@@ -4,6 +4,7 @@ Sitio estático (HTML + CSS + JavaScript, sin compilar). Se sube tal cual a Netl
 
 ## Estructura de carpetas
 
+
 ```
 canotaje-alumno/
 ├── index.html        Pantallas: inicio de sesión y panel del alumno
