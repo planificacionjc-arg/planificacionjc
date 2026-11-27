@@ -34,29 +34,19 @@ create or replace function public.my_plan() returns text
   language sql stable security definer set search_path = public as
   $$ select plan from public.profiles where id = auth.uid() and active $$;
 
--- Ajustes privados (p. ej. el código de invitación). Solo el entrenador los ve; el trigger los lee con permisos de sistema.
-create table if not exists public.app_settings (
-  key   text primary key,
-  value text not null
-);
-
--- Al registrarse alguien, se crea su perfil. SIEMPRE como alumno de Plan Estándar:
--- el rol y el plan nunca se toman de lo que mande el navegador.
+-- Al registrarse alguien, se crea su perfil.
+--  * La PRIMERA cuenta que se registra queda como entrenador y activa.
+--  * Todas las demás quedan como alumno SIN ACCESO hasta que el entrenador las aprueba desde el panel de la app.
+--  * El rol y el plan nunca se toman de lo que mande el navegador.
 create or replace function public.handle_new_user() returns trigger
   language plpgsql security definer set search_path = public as $$
-declare u text; code text; n bigint;
+declare u text; n bigint;
 begin
-  -- La primera cuenta (la del entrenador) entra sin código; todas las demás necesitan el código de invitación.
   select count(*) into n from public.profiles;
-  if n > 0 then
-    select value into code from public.app_settings where key = 'invite_code';
-    if code is null or length(code) < 8 or coalesce(new.raw_user_meta_data->>'invite', '') <> code then
-      raise exception 'Registro cerrado o código de invitación incorrecto';
-    end if;
-  end if;
   u := lower(coalesce(nullif(trim(new.raw_user_meta_data->>'username'), ''), split_part(new.email, '@', 1)));
-  insert into public.profiles (id, username, name, email)
-  values (new.id, u, coalesce(nullif(trim(new.raw_user_meta_data->>'name'), ''), u), lower(new.email));
+  insert into public.profiles (id, username, name, email, role, active)
+  values (new.id, u, coalesce(nullif(trim(new.raw_user_meta_data->>'name'), ''), u), lower(new.email),
+          case when n = 0 then 'entrenador' else 'alumno' end, n = 0);
   return new;
 end $$;
 drop trigger if exists on_auth_user_created on auth.users;
@@ -184,9 +174,6 @@ alter table public.meal_done  enable row level security;
 alter table public.activities enable row level security;
 alter table public.reviews    enable row level security;
 alter table public.lib_custom enable row level security;
-alter table public.app_settings enable row level security;
-drop policy if exists app_settings_all on public.app_settings;
-create policy app_settings_all on public.app_settings for all to authenticated using (public.is_coach()) with check (public.is_coach());
 
 -- Perfiles: cada uno ve el suyo; el entrenador ve y administra todos
 drop policy if exists profiles_select on public.profiles;
@@ -279,12 +266,6 @@ begin
 end $$;
 
 -- =====================================================================
--- PASO FINAL (después de registrar tu cuenta de entrenador en la app):
---   update public.profiles set role = 'entrenador' where username = 'entrenador';
--- (cambiá 'entrenador' por el usuario que hayas elegido)
---
--- CÓDIGO DE INVITACIÓN (obligatorio para que se registren alumnos; mínimo 8 caracteres, mejor 12 o más):
---   insert into public.app_settings (key, value) values ('invite_code', 'PONÉ-ACÁ-TU-CÓDIGO')
---   on conflict (key) do update set value = excluded.value;
--- Para cerrar el registro: delete from public.app_settings where key = 'invite_code';
+-- Listo. Registrá tu cuenta en la app: la primera cuenta queda como entrenador.
+-- Los alumnos se registran solos y los aprobás desde el panel ("Solicitudes de acceso").
 -- =====================================================================
