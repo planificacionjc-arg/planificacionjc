@@ -59,7 +59,6 @@ const SupabaseAPI = (() => {
     },
     async register({ invite, username, name, email, password }) {
       username = norm(username); email = norm(email); invite = String(invite || "").trim();
-      if (!invite) throw fail("Ingresá el código de invitación que te dio tu entrenador.");
       if (!/^[a-z0-9._-]{3,20}$/.test(username)) throw fail("El usuario debe tener de 3 a 20 caracteres: minúsculas, números, punto, guion o guion bajo.");
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw fail("Revisá el correo electrónico.");
       if (!validPass(password)) throw fail("La contraseña necesita al menos 8 caracteres, con letras y números.");

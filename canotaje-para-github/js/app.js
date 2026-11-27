@@ -665,14 +665,14 @@
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 
   /* ---------- Crear cuenta desde el inicio de sesión (siempre rol alumno) ---------- */
-  const toggleForms = reg => { $("#login-form").hidden = reg; $("#reg-form").hidden = !reg; (reg ? $("#r-invite") : $("#l-mail")).focus(); };
+  const toggleForms = reg => { $("#login-form").hidden = reg; $("#reg-form").hidden = !reg; (reg ? $("#r-user") : $("#l-mail")).focus(); };
   $("#show-reg").addEventListener("click", () => toggleForms(true));
   $("#show-login").addEventListener("click", () => toggleForms(false));
   $("#reg-form").addEventListener("submit", async ev => {
     ev.preventDefault();
     const err = $("#reg-error"), btn = $("#reg-form button[type=submit]"); err.textContent = "";
     const p1 = $("#r-pass").value, p2 = $("#r-pass2").value;
-    if (!$("#r-invite").value.trim() || !$("#r-user").value.trim() || !$("#r-mail").value.trim() || !p1) { err.textContent = "Completá código de invitación, usuario, correo y contraseña."; return; }
+    if (!$("#r-user").value.trim() || !$("#r-mail").value.trim() || !p1) { err.textContent = "Completá usuario, correo y contraseña."; return; }
     if (p1 !== p2) { err.textContent = "Las contraseñas no coinciden."; return; }
     btn.disabled = true;
     err.className = "msg err";
