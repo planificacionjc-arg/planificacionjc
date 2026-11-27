@@ -59,9 +59,6 @@
     </form>
     <form id="reg-form" novalidate autocomplete="on" hidden>
       <h2>Crear cuenta de alumno</h2>
-      <label for="r-invite">Código de invitación</label>
-      <input id="r-invite" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="64">
-      <p class="hint">Te lo da tu entrenador. Si sos la primera persona en crear una cuenta (el entrenador), dejalo vacío.</p>
       <label for="r-user">Usuario</label>
       <input id="r-user" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
       <label for="r-name">Nombre</label>
@@ -73,8 +70,9 @@
       <p class="hint">Mínimo 8 caracteres, con letras y números.</p>
       <label for="r-pass2">Repetir contraseña</label>
       <input id="r-pass2" type="password" autocomplete="new-password" required>
+      <p class="hint">Tu entrenador tiene que aprobar tu cuenta antes de que puedas entrar.</p>
       <p id="reg-error" class="msg err" role="alert" aria-live="assertive"></p>
-      <button class="btn primary" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span>Crear cuenta y entrar</span></button>
+      <button class="btn primary" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span>Crear cuenta</span></button>
       <p class="switch">¿Ya tenés cuenta? <button class="link-btn" type="button" id="show-login">Iniciar sesión</button></p>
     </form>
   </section>
@@ -211,6 +209,12 @@
   </header>
 
   <main class="dash">
+    <section class="card" id="c-pending" aria-labelledby="c-pend-h" hidden>
+      <h2 id="c-pend-h">Solicitudes de acceso</h2>
+      <p class="hint">Estas personas se registraron y esperan que las apruebes para poder entrar. Si no la reconocés, no la apruebes.</p>
+      <ul id="c-pending-list" class="stack"></ul>
+    </section>
+
     <section class="card pick" aria-labelledby="c-h1">
       <h2 id="c-h1">Alumno</h2>
       <div class="pick-row">
@@ -220,7 +224,7 @@
       </div>
       <div class="plan-row"><label for="c-plan">Plan del alumno</label>
         <select id="c-plan"><option value="estandar">Plan Estándar (entrenamiento y actividades)</option><option value="premium">Plan Premium (suma plan de alimentación)</option></select></div>
-      <p id="reg-hint" class="hint" hidden>Los alumnos se crean solos con “Crear una” en la pantalla de inicio y aparecen acá al instante. Para que un alumno deje de entrar, usá “Dar de baja”.</p>
+      <p id="reg-hint" class="hint" hidden>Los alumnos se crean solos con “Crear una” en la pantalla de inicio; cuando lo hacen, aparecen arriba en “Solicitudes de acceso” para que los apruebes. Para que un alumno deje de entrar, usá “Dar de baja”.</p>
       <details class="new">
         <summary>Agregar un alumno</summary>
         <form id="c-new" class="stack" autocomplete="off">
