@@ -63,7 +63,14 @@ const SupabaseAPI = (() => {
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw fail("Revisá el correo electrónico.");
       if (!validPass(password)) throw fail("La contraseña necesita al menos 8 caracteres, con letras y números.");
       const { data, error } = await sb.auth.signUp({ email, password, options: { data: { invite, username, name: String(name || "").trim().slice(0, 60) } } });
-      if (error) throw fail("No se pudo crear la cuenta. Revisá el código de invitación y que el usuario y el correo no estén usados ya.");
+      if (error) {
+        const code = String(error.code || ""), msg = String(error.message || "");
+        if (/rate_limit/i.test(code) || /rate limit/i.test(msg)) throw fail("Supabase frenó el registro por demasiados intentos o correos enviados. Esperá un rato, o apagá \"Confirm email\" en Authentication → Sign In / Providers → Email.");
+        if (/weak_password/i.test(code)) throw fail("Supabase rechazó la contraseña por ser débil o muy común. Probá con otra más larga y menos común.");
+        if (/signup_disabled/i.test(code)) throw fail("El registro está desactivado en Supabase (Authentication → Sign In / Providers → Allow new users to sign up).");
+        const dup = /already|exists|registered/i.test(code + " " + msg);
+        throw fail("No se pudo crear la cuenta. Revisá el código de invitación y que el usuario y el correo no estén usados ya." + (dup || !msg ? "" : " (Detalle: " + msg.slice(0, 120) + ")"));
+      }
       if (!data.session) return { pending: true };
       await loadMe(); return me ? pub(me) : { pending: true };
     },
