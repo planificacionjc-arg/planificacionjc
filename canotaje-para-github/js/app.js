@@ -209,7 +209,19 @@
     await loadStudents();
     startLive(refreshCoach);
   }
+  async function loadPending() {
+    const list = await API.pendingStudents(), box = $("#c-pending");
+    box.hidden = !list.length;
+    $("#c-pending-list").replaceChildren(...list.map(p => h("li", { class: "pend-row" },
+      h("span", {}, `${p.name} (${p.username}) · ${p.email}`), " ",
+      h("button", { class: "btn small", type: "button", onclick: async ev => {
+        ev.currentTarget.disabled = true;
+        try { await API.approveStudent(p.username); say(`${p.name} ya puede entrar.`, true); await loadStudents(p.username); }
+        catch (e) { ev.currentTarget.disabled = false; say(e.userMessage || "No se pudo aprobar. Probá de nuevo."); }
+      } }, "Aprobar"))));
+  }
   async function loadStudents(keep) {
+    await loadPending();
     co.students = await API.students();
     if (keep) co.sel = keep;
     if (!co.students.some(s => s.username === co.sel)) co.sel = co.students[0] ? co.students[0].username : null;
@@ -677,8 +689,9 @@
     btn.disabled = true;
     err.className = "msg err";
     try {
-      const u = await API.register({ invite: $("#r-invite").value, username: $("#r-user").value, name: $("#r-name").value, email: $("#r-mail").value, password: p1 });
-      if (u.pending) { err.className = "msg ok"; err.textContent = "Cuenta creada. Te enviamos un correo: abrí el enlace para confirmarla y después iniciá sesión."; ev.target.reset(); }
+      const u = await API.register({ username: $("#r-user").value, name: $("#r-name").value, email: $("#r-mail").value, password: p1 });
+      if (u.awaiting) { err.className = "msg ok"; err.textContent = "Cuenta creada. Tu entrenador tiene que aprobarla; cuando lo haga vas a poder iniciar sesión con tu correo y contraseña."; ev.target.reset(); }
+      else if (u.pending) { err.className = "msg ok"; err.textContent = "Cuenta creada. Te enviamos un correo: abrí el enlace para confirmarla y después iniciá sesión."; ev.target.reset(); }
       else { await enter(u); ev.target.reset(); toggleForms(false); }
     }
     catch (e) { err.textContent = e.userMessage || "No se pudo crear la cuenta. Probá de nuevo."; }

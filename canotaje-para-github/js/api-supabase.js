@@ -54,25 +54,26 @@ const SupabaseAPI = (() => {
       const { data, error } = await sb.auth.signInWithPassword({ email: norm(email), password });
       if (error || !data.user) { if (error && /confirm/i.test(error.message)) throw fail("Primero confirmá tu correo con el enlace que te enviamos."); throw generic; }
       const p = check(await sb.from("profiles").select("*").eq("id", data.user.id).maybeSingle());
-      if (!p || !p.active) { await sb.auth.signOut(); me = null; throw generic; }
+      if (p && !p.active) { await sb.auth.signOut(); me = null; throw fail("Tu cuenta todavía no está activa. Si recién te registraste, tu entrenador tiene que aprobarla."); }
+    if (!p) { await sb.auth.signOut(); me = null; throw generic; }
       me = p; return pub(p);
     },
-    async register({ invite, username, name, email, password }) {
-      username = norm(username); email = norm(email); invite = String(invite || "").trim();
+    async register({ username, name, email, password }) {
+      username = norm(username); email = norm(email);
       if (!/^[a-z0-9._-]{3,20}$/.test(username)) throw fail("El usuario debe tener de 3 a 20 caracteres: minúsculas, números, punto, guion o guion bajo.");
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw fail("Revisá el correo electrónico.");
       if (!validPass(password)) throw fail("La contraseña necesita al menos 8 caracteres, con letras y números.");
-      const { data, error } = await sb.auth.signUp({ email, password, options: { data: { invite, username, name: String(name || "").trim().slice(0, 60) } } });
+      const { data, error } = await sb.auth.signUp({ email, password, options: { data: { username, name: String(name || "").trim().slice(0, 60) } } });
       if (error) {
         const code = String(error.code || ""), msg = String(error.message || "");
         if (/rate_limit/i.test(code) || /rate limit/i.test(msg)) throw fail("Supabase frenó el registro por demasiados intentos o correos enviados. Esperá un rato, o apagá \"Confirm email\" en Authentication → Sign In / Providers → Email.");
         if (/weak_password/i.test(code)) throw fail("Supabase rechazó la contraseña por ser débil o muy común. Probá con otra más larga y menos común.");
         if (/signup_disabled/i.test(code)) throw fail("El registro está desactivado en Supabase (Authentication → Sign In / Providers → Allow new users to sign up).");
         const dup = /already|exists|registered/i.test(code + " " + msg);
-        throw fail("No se pudo crear la cuenta. Revisá el código de invitación y que el usuario y el correo no estén usados ya." + (dup || !msg ? "" : " (Detalle: " + msg.slice(0, 120) + ")"));
+        throw fail("No se pudo crear la cuenta. Revisá que el usuario y el correo no estén usados ya." + (dup || !msg ? "" : " (Detalle: " + msg.slice(0, 120) + ")"));
       }
       if (!data.session) return { pending: true };
-      await loadMe(); return me ? pub(me) : { pending: true };
+      await loadMe(); return me ? pub(me) : { awaiting: true };
     },
     async me() { const p = await loadMe(); return p ? pub(p) : null; },
     async logout() { await sb.auth.signOut(); me = null; },
@@ -122,6 +123,13 @@ const SupabaseAPI = (() => {
       rows.forEach(r => { ids[r.username] = r.id; });
       return rows.map(r => ({ username: r.username, name: r.name, email: r.email, plan: r.plan }));
     },
+    async pendingStudents() {
+      await needCoach();
+      const rows = check(await sb.from("profiles").select("id,username,name,email,created_at").eq("role", "alumno").eq("active", false).order("created_at"));
+      rows.forEach(r => { ids[r.username] = r.id; });
+      return rows.map(r => ({ username: r.username, name: r.name, email: r.email }));
+    },
+    async approveStudent(username) { await needCoach(); check(await sb.from("profiles").update({ active: true }).eq("id", await uidOf(username)).eq("role", "alumno")); },
     async createStudent() { throw fail("Los alumnos se crean solos desde “Crear una” en la pantalla de inicio."); },
     async deleteStudent(username) { await needCoach(); check(await sb.from("profiles").update({ active: false }).eq("id", await uidOf(username)).eq("role", "alumno")); },
     async setPlan(username, plan) {
