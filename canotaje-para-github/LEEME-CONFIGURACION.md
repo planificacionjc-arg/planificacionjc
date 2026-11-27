@@ -35,34 +35,19 @@ window.APP_CONFIG = {
 
 ## Parte 3 · Crear tu cuenta de entrenador
 
-1. Abrí tu sitio y, en la pantalla de inicio, tocá **Crear una**. Registrate con el usuario `entrenador` (o el que quieras), tu correo y una contraseña fuerte.
-2. En Supabase → **SQL Editor**, ejecutá (cambiá el usuario si elegiste otro):
-
-```sql
-update public.profiles set role = 'entrenador' where username = 'entrenador';
-```
-
-3. Cerrá sesión y volvé a entrar: ahora ves el panel del entrenador.
-4. **Definí el código de invitación** (sin él nadie más puede registrarse). En el **SQL Editor** ejecutá, cambiando el texto por un código largo (12 caracteres o más, mínimo 8) que solo les des a tus alumnos:
-
-```sql
-insert into public.app_settings (key, value) values ('invite_code', 'PONÉ-ACÁ-TU-CÓDIGO')
-on conflict (key) do update set value = excluded.value;
-```
-
-   Para cambiarlo, ejecutá lo mismo con otro código. Para cerrar el registro: `delete from public.app_settings where key = 'invite_code';`.
-5. En Supabase → **Authentication → Sign In / Providers → Email**, subí **Minimum password length** a 8 o más.
+1. Abrí tu sitio y, en la pantalla de inicio, tocá **Crear una**. Registrate con tu usuario, correo y una contraseña fuerte. **La primera cuenta que se registra queda automáticamente como entrenador**, sin tocar la base de datos.
+2. En Supabase → **Authentication → Sign In / Providers → Email**: dejá activado **Enable Email provider**, apagá **Confirm email** y subí **Minimum password length** a 8 o más.
 
 ## Parte 4 · Probar que todo se ve en vivo
 
-1. Desde otro celular o computadora, registrá un alumno con **Crear una** (te va a pedir el código de invitación).
-2. En tu panel debería aparecer en pocos segundos (arriba dice **● En vivo**). Si el tiempo real no funciona, la app igual se actualiza sola cada 20 segundos.
+1. Desde otro celular o computadora, registrá un alumno con **Crear una**. Queda pendiente: no puede entrar hasta que lo apruebes.
+2. En tu panel aparece en pocos segundos arriba, en **Solicitudes de acceso**, con un botón **Aprobar**. Después de aprobarlo, el alumno ya puede iniciar sesión (arriba dice **● En vivo**) (arriba dice **● En vivo**). Si el tiempo real no funciona, la app igual se actualiza sola cada 20 segundos.
 3. Cargale un entrenamiento: el alumno lo ve sin recargar.
 4. Para pasarlo a Premium, usá el selector **Plan del alumno**.
 
 Los alumnos **se crean solos** con "Crear una". Vos los administrás: plan, entrenamientos, comidas, y **Dar de baja** (deja de poder entrar y desaparece de tu lista; sus datos se conservan). Para borrar del todo una cuenta: Supabase → Authentication → Users.
 
-Si ya tenías el proyecto de Supabase armado con una versión anterior, volvé a ejecutar el `schema.sql` actual (se puede repetir sin problema): agrega el código de invitación y refuerza la seguridad.
+Si ya tenías el proyecto de Supabase armado con una versión anterior, volvé a ejecutar el `schema.sql` actual (se puede repetir sin problema).
 
 ---
 

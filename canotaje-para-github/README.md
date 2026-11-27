@@ -4,7 +4,6 @@ Sitio estático (HTML + CSS + JavaScript, sin compilar). Se sube tal cual a Netl
 
 ## Estructura de carpetas
 
-
 ```
 canotaje-alumno/
 ├── index.html        Pantallas: inicio de sesión y panel del alumno
@@ -64,7 +63,7 @@ Hay un único inicio de sesión. Según la cuenta se abre:
 
 El entrenador cambia el plan de cada alumno desde su panel. Quien se registra desde el inicio de sesión entra siempre como alumno de Plan Estándar.
 
-**Registro con código de invitación:** nadie puede crear una cuenta de alumno sin el código que vos definís en la base (ver LEEME-CONFIGURACION.md, Parte 3). La primera cuenta (la tuya) se crea sin código. El inicio de sesión es con correo y contraseña. No hay cuentas ni contraseñas de prueba en el código.
+**Registro con aprobación:** la primera cuenta que se registra queda como entrenador; las demás quedan pendientes y no pueden entrar hasta que el entrenador las aprueba desde el panel ("Solicitudes de acceso"). El inicio de sesión es con correo y contraseña. No hay cuentas ni contraseñas de prueba en el código.
 
 ## Semanas archivadas
 
@@ -127,7 +126,7 @@ Esta vista no tiene ninguna pantalla ni dato de peso, altura, material, objetivo
 ## Seguridad (resumen)
 
 - **Base de datos:** cada tabla tiene reglas RLS. El alumno solo ve y modifica lo suyo; rol y plan nunca los define el navegador; las comidas Premium se bloquean en el servidor; los alumnos dados de baja pierden el acceso.
-- **Registro cerrado:** hace falta el código de invitación (se controla en la base, no en el navegador). No existe ninguna función pública que permita averiguar qué usuarios existen.
+- **Registro con aprobación:** una cuenta nueva no ve ni puede guardar nada hasta que el entrenador la activa (lo controla la base de datos, no el navegador). No existe ninguna función pública que permita averiguar qué usuarios existen.
 - **Navegador:** la interfaz se arma sin `innerHTML` (el texto de los alumnos nunca se ejecuta como código) y `netlify.toml` agrega una política CSP que solo permite cargar scripts del propio sitio y de jsdelivr (Supabase), y conectarse solo a tu proyecto de Supabase.
 - **Archivos de Garmin:** se leen en el navegador con límite de 15 MB y de 100.000 puntos, en tiempo lineal, y se rechazan los archivos mal formados.
 - **Si cambiás la URL de Supabase** en `js/config.js`, actualizá también esa URL en la línea `Content-Security-Policy` de `netlify.toml`, o el navegador bloqueará la conexión.
